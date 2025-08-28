@@ -1,15 +1,17 @@
-import { useState } from 'react'
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import DetailScreen from "./components/DetailScreen";
+import HomeScreen from "./components/HomeScreen";
 
- import ProductList from "./components/ProductList"
 function App() {
-
   return (
-    <>
-    <h1>Product List</h1>
-       <ProductList />
-
-    </>
-  )
+    <Router>
+      <Routes>
+        <Route path="/" element={<HomeScreen />} />
+        <Route path="/product/:id" element={<DetailScreen />} />
+      </Routes>
+    </Router>
+  );
 }
 
-export default App
+export default App;
